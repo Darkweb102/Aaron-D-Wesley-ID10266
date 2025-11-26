@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aaron Wesley Portfolio</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;transition:.25s}
+body{font-family:Arial,Helvetica,sans-serif;background:#0d1b3d;color:white;min-height:100vh;line-height:1.6}
+nav{position:fixed;top:0;left:0;right:0;height:70px;background:#0a152f;display:flex;justify-content:space-between;align-items:center;padding:0 20px;z-index:1000;box-shadow:0 5px 20px rgba(0,0,0,0.5);border-bottom:1px solid rgba(77,163,255,0.2)}
+nav .brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:20px;color:#4da3ff;letter-spacing:0.5px}
+nav .logo{width:40px;height:40px;background:linear-gradient(135deg,#4da3ff,#82dbff);display:flex;justify-content:center;align-items:center;border-radius:12px;color:#001328;font-weight:800;font-size:16px}
+nav .menu{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav .menu a{color:#c7e2ff;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px}
+nav .menu a:hover{background:rgba(77,163,255,0.2)}
+nav .menu a.active{background:#1b2c4f;color:white;box-shadow:0 4px 10px rgba(77,163,255,0.3)}
+nav button{background:transparent;color:#c7e2ff;border:1px solid #2d3b5e;padding:8px 16px;border-radius:24px;cursor:pointer}
+nav button:hover{background:#4da3ff;color:#021123;box-shadow:0 4px 12px rgba(77,163,255,0.5)}
+
+.hamburger{display:none;flex-direction:column;cursor:pointer;gap:4px}
+.hamburger div{width:25px;height:3px;background:#c7e2ff;border-radius:2px}
+
+section{display:none;padding:100px 20px 60px;max-width:1000px;margin:auto}
+section.active{display:block}
+
+.hero{display:flex;flex-wrap:wrap;gap:30px;align-items:center;justify-content:center;padding:100px 20px;background:linear-gradient(135deg,#0a152f,#112544);border-radius:20px;box-shadow:0 10px 40px rgba(0,0,0,0.5)}
+.profile{width:280px;height:280px;border-radius:50%;padding:8px;background:linear-gradient(135deg,#4da3ff,#82dbff);display:flex;justify-content:center;align-items:center;box-shadow:0 12px 30px rgba(0,0,0,0.5);cursor:pointer}
+.profile img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid white}
+
+.card{flex:1;min-width:280px;background:rgba(255,255,255,0.06);padding:28px;border-radius:20px;box-shadow:0 12px 28px rgba(0,0,0,0.4)}
+.card h1{font-size:28px;margin-bottom:14px}
+.card p{line-height:1.6;color:#d7e2ff;margin-bottom:18px;font-size:16px}
+.btn-group{display:flex;gap:12px;flex-wrap:wrap}
+.btn{background:linear-gradient(90deg,#4da3ff,#82dbff);color:#021123;padding:10px 18px;border-radius:14px;text-decoration:none;font-weight:700;font-size:14px}
+.btn-outline{background:transparent;border:2px solid #4da3ff;color:#4da3ff}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:24px}
+.box{background:rgba(255,255,255,0.06);padding:20px;border-radius:16px;box-shadow:0 6px 18px rgba(0,0,0,0.25);text-align:center}
+
+.dark{background:#051022;color:#d4e5ff}
+.dark nav{background:#030a18}
+.dark .card{background:rgba(255,255,255,0.04)}
+.dark .box{background:rgba(255,255,255,0.05)}
+
+input,textarea{background:rgba(255,255,255,0.05);color:white;border:none;padding:12px;border-radius:10px;width:100%}
+input::placeholder,textarea::placeholder{color:#c7e2ff}
+form button{background:linear-gradient(90deg,#4da3ff,#82dbff);color:#021123;padding:12px 18px;border-radius:14px;border:none;font-weight:700;font-size:14px}
+
+.modal{display:none;position:fixed;z-index:2000;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,0.7)}
+.modal-content{background:#0d1b3d;padding:28px;border-radius:20px;width:90%;max-width:480px;margin:10% auto;color:white;position:relative;text-align:center}
+.modal-content img{width:140px;height:140px;border-radius:12px;margin-top:16px;border:3px solid white;object-fit:cover}
+.close{position:absolute;top:12px;right:16px;font-size:28px;color:white;cursor:pointer}
+
+@media(max-width:900px){
+  nav .menu{display:none;flex-direction:column;background:#0a152f;position:absolute;top:70px;left:0;width:100%;padding:15px 0;gap:10px}
+  nav .menu.show{display:flex}
+  .hamburger{display:flex}
+  .hero{flex-direction:column;padding:80px 15px}
+  .profile{width:220px;height:220px}
+  .card{padding:20px}
+  .card h1{font-size:24px}
+  .card p{font-size:14px}
+}
+@media(max-width:480px){
+  nav .brand{font-size:18px}
+  nav button{padding:6px 12px;font-size:12px}
+  .profile{width:180px;height:180px}
+  .card h1{font-size:20px}
+  .card p{font-size:13px}
+  .btn, .btn-outline{padding:8px 12px;font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand"><div class="logo">AW</div> Aaron Wesley</div>
+  <div class="menu">
+    <a href="#" data-page="home" class="active">Home</a>
+    <a href="#" data-page="about">About</a>
+    <a href="#" data-page="services">Services</a>
+    <a href="#" data-page="projects">Projects</a>
+    <a href="#" data-page="contact">Contact</a>
+  </div>
+  <div class="hamburger" id="hamburger"><div></div><div></div><div></div></div>
+  <button id="modeToggle">Toggle</button>
+</nav>
+
+<section id="home" class="active">
+  <div class="hero">
+    <div class="profile" id="profileModalTrigger">
+      <img src="https://i.ibb.co/chD9xcXd/best2.jpg"alt="Aaron Wesley">
+    </div>
+    <div class="card">
+      <h1>Hello, I'm <span class="highlight">Aaron Wesley</span></h1>
+      <p>I design and build clean, modern, responsive web interfaces with attention to detail and user experience.</p>
+      <div class="btn-group">
+        <a class="btn" data-page="projects" href="#">See Projects</a>
+        <a class="btn btn-outline" data-page="contact" href="#">Contact Me</a>
+      </div>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="box">Frontend Development</div>
+    <div class="box">UI / UX Design</div>
+    <div class="box">Responsive Web Apps</div>
+  </div>
+</section>
+
+<section id="about">
+  <h1>About Me</h1>
+  <p>I create modern digital experiences based on clean visual design, clarity, and performance.</p>
+  <div class="grid">
+    <div class="box">1+ Years Experience</div>
+    <div class="box">Advanced Digital Experience (Starz University)</div>
+    <div class="box">Master in Cyber Tech</div>
+  </div>
+</section>
+
+<section id="services">
+  <h1>Services</h1>
+  <div class="grid">
+    <div class="box"><h3>Product Design</h3><p>Best services: web design, email layout, banners.</p></div>
+    <div class="box"><h3>Frontend Engineering</h3><p>Responsive, clean code implementations.</p></div>
+    <div class="box"><h3>Optimization</h3><p>Speed and UX improvement.</p></div>
+  </div>
+</section>
+
+<section id="projects">
+  <h1>Projects</h1>
+  <div class="grid">
+    <div class="box"><h3>Portfolio Website</h3><p>Responsive, animated interface.</p></div>
+    <div class="box"><h3>Dashboard App</h3><p>Data-rich UI with components.</p></div>
+    <div class="box"><h3>Landing Page</h3><p>High-conversion marketing page.</p></div>
+  </div>
+</section>
+
+<section id="contact">
+  <h1>Contact</h1>
+  <form id="contactForm" style="margin-top:20px;max-width:500px;display:grid;gap:12px">
+    <input placeholder="Your Name" required>
+    <input placeholder="Your Email" type="email" required>
+    <textarea placeholder="Your Message" required></textarea>
+    <button type="submit">Send</button>
+  </form>
+</section>
+
+<div id="profileModal" class="modal">
+  <div class="modal-content">
+    <span class="close" id="closeProfileModal">&times;</span>
+    <h2 style="color:#4da3ff;margin-bottom:10px;">About Me</h2>
+    <p>Hello! I'm Aaron David Wesley, a web designer and developer who builds clean, modern, responsive websites.</p>
+    <img src="https://i.ibb.co/Z1JFsxJp/best1.jpg" alt="best1"  Extra Photo web  photo>
+    <div style="margin-top:16px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+      <a class="btn" data-page="contact" id="contactInside">Contact me</a>
+      <button class="btn-outline" id="closeProfile2">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const links=document.querySelectorAll(".menu a");
+const sections=document.querySelectorAll("section");
+links.forEach(l=>{l.onclick=()=>{const id=l.dataset.page;sections.forEach(s=>s.classList.remove("active"));document.getElementById(id).classList.add("active");links.forEach(a=>a.classList.remove("active"));l.classList.add("active");}});
+document.getElementById("modeToggle").onclick=()=>{document.body.classList.toggle("dark");};
+const modal=document.getElementById("profileModal");
+document.getElementById("profileModalTrigger").onclick=()=>{modal.style.display="block";};
+document.getElementById("closeProfileModal").onclick=()=>{modal.style.display="none";};
+document.getElementById("closeProfile2").onclick=()=>{modal.style.display="none";};
+window.onclick=e=>{if(e.target==modal){modal.style.display="none";}};
+document.getElementById("contactInside").onclick=()=>{modal.style.display="none";sections.forEach(s=>s.classList.remove("active"));document.getElementById("contact").classList.add("active");links.forEach(a=>a.classList.remove("active"));document.querySelector('.menu a[data-page="contact"]').classList.add("active");};
+const hamburger=document.getElementById("hamburger");
+const menu=document.querySelector("nav .menu");
+hamburger.onclick=()=>{menu.classList.toggle("show");};
+document.querySelectorAll('.btn[data-page]').forEach(btn=>{btn.onclick=(e)=>{const target=btn.dataset.page;sections.forEach(s=>s.classList.remove("active"));document.getElementById(target).classList.add("active");links.forEach(a=>a.classList.remove("active"));document.querySelector(`.menu a[data-page="${target}"]`).classList.add("active");};});
+document.getElementById("contactForm").onsubmit=function(e){e.preventDefault();if(confirm("Are you sure you want to submit your form to Wesley Incorporation?")){alert("Form submitted successfully!");this.reset();}};
+</script>
+
+</body>
+</html>
